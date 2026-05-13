@@ -11,7 +11,38 @@ const app = express();
 const port = 1738;
 
 
+// MIDDLEWARE
+app.get('/users', async (req, res) => {
+  try {
+    // 2. Await the axios GET request.
+    const response = await axios.get('https://jsonplaceholder.typicode.com/users');
+ 
+    // 3. The data is already parsed and available in `response.data`.
+    res.json(response.data);
+  } catch (error) {
+    // 4. This single catch block handles everything:
+    //    - Network errors (can't connect)
+    //    - HTTP status errors (404, 500, etc.)
+    if (error.response) {
+      // The request was made and the server responded with a status code
+      // that falls out of the range of 2xx
+      console.error('API Error:', error.response.status, error.response.data);
+      res.status(error.response.status).json({ message: 'Error fetching data from external API.' });
+    } else {
+      // Something happened in setting up the request that triggered an Error
+      console.error('Network Error:', error.message);
+      res.status(500).json({ message: 'A network error occurred.' });
+    }
+  }
+});
 
+
+
+
+
+
+
+// ROUTES
 // Home page route
 app.get('/', (req, res) => {
  res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -24,7 +55,7 @@ app.get('/contact', (req, res) => {
 });
  
 
- 
+// PORT
 app.listen(port, () => {
     console.log(`Server is running at http://localhost:${port}`);
 });
