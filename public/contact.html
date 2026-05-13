@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | The Daily Grind</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4e342e, #795548, #d7ccc8);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .contact-container {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 550px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 2.8rem;
+    }
+
+    p {
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background-color: #c7a17a;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a67c52;
+      transform: scale(1.03);
+    }
+
+    img {
+      width: 180px;
+      margin-top: 25px;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="contact-container">
+    <h1>Contact Us ☕</h1>
+
+    <p>
+      We'd love to hear from you! Send us your questions,
+      coffee recommendations, or just say hello.
+    </p>
+
+    <form>
+      <input type="text" placeholder="Your Name" required />
+
+      <input type="email" placeholder="Your Email" required />
+
+      <textarea placeholder="Your Message"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <img
+      src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"
+      alt="Cute coffee gif"
+    />
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "mod12_lab2axios",
+  "version": "1.0.0",
+  "description": "Fun Fact Api Server using Axios",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HireFabiola/Mod12_Lab2Axios.git"
+  },
+  "keywords": [],
+  "author": "Fabiola Aurelien",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HireFabiola/Mod12_Lab2Axios/issues"
+  },
+  "homepage": "https://github.com/HireFabiola/Mod12_Lab2Axios#readme",
+  "dependencies": {
+    "axios": "^1.16.1",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
