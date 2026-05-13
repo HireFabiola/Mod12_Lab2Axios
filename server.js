@@ -12,13 +12,14 @@ const port = 1738;
 
 
 // MIDDLEWARE
-app.get('/users', async (req, res) => {
+app.get('/api/fun-fact', async (req, res) => {
   try {
     // 2. Await the axios GET request.
-    const response = await axios.get('https://jsonplaceholder.typicode.com/users');
+    const response = await axios.get('https://uselessfacts.jsph.pl/api/v2/facts/random');
  
     // 3. The data is already parsed and available in `response.data`.
-    res.json(response.data);
+    const data = res.json(response.data);
+    res.send(data.text)
   } catch (error) {
     // 4. This single catch block handles everything:
     //    - Network errors (can't connect)
