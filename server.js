@@ -10,15 +10,7 @@ const app = express();
 // Declare a port varibale and assign port number
 const port = 1738;
 
-
 // MIDDLEWARE
-
-
-
-
-
-
-
 
 
 // ROUTES
@@ -27,10 +19,15 @@ app.get('/', (req, res) => {
  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-
 // Contact page route
 app.get('/contact', (req, res) => {
    res.sendFile(path.join(__dirname, 'public', 'contact.html'));
+});
+
+app.get('/funfact', (req, res) => {
+  res.sendFile(
+    path.join(__dirname, 'public', 'funfact.html')
+  );
 });
  
 

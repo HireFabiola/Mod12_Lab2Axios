@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>The Daily Grind | Fun Facts</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4e342e, #795548, #d7ccc8);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .fact-container {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    #fact {
+      margin-top: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 14px;
+      min-height: 80px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 12px;
+      background-color: #c7a17a;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a67c52;
+      transform: scale(1.03);
+    }
+
+    img {
+      width: 220px;
+      margin-top: 30px;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="fact-container">
+
+    <h1>Daily Coffee Facts ☕</h1>
+
+    <p>
+      Sip your coffee while enjoying a fresh random fact from around the world.
+    </p>
+
+    <div id="fact">
+      Brewing a fun fact...
+    </div>
+
+    <button onclick="getFact()">
+      Brew Another Fact
+    </button>
+
+    <br />
+
+    <img
+      src="https://media.giphy.com/media/3oriO04qxVReM5rJEA/giphy.gif"
+      alt="Cute coffee gif"
+    />
+
+  </div>
+
+  <script>
+    async function getFact() {
+
+      try {
+
+        const response = await fetch('/api/fun-fact');
+
+        const data = await response.json();
+
+        document.getElementById('fact').textContent =
+          data.fact;
+
+      } catch (error) {
+
+        document.getElementById('fact').textContent =
+          'Oops... the coffee machine broke ☹️';
+
+        console.error(error);
+      }
+    }
+
+    // Load first fact automatically
+    getFact();
+  </script>
+
+</body>
+</html>
