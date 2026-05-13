@@ -33,6 +33,8 @@ app.get('/contact', (req, res) => {
    res.sendFile(path.join(__dirname, 'public', 'contact.html'));
 });
  
+
+// Fun fact page route
 app.get('/api/fun-fact', async (req, res) => {
   try {
     // 2. Await the axios GET request.
@@ -40,8 +42,8 @@ app.get('/api/fun-fact', async (req, res) => {
  
     // 3. The data is already parsed and available in `response.data`.
     const data = response.data;
-
-    console.log(data.text);
+    res.send(data.text);
+  
   } catch (error) {
     // 4. This single catch block handles everything:
     //    - Network errors (can't connect)
